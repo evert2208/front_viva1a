@@ -1,0 +1,23 @@
+<p-dialog [(visible)]="visible" header="Exportar pacientes CSV" [modal]="true" [style]="{ width: '420px' }" (onHide)="cerrar()">
+
+    <div style="display: flex; flex-direction: column; gap: 1.2rem; padding-top: 0.5rem;">
+
+        <div class="p-field">
+            <label>Pacientes creados desde</label>
+            <p-datepicker [(ngModel)]="fechaDesde" dateFormat="yy-mm-dd" [showIcon]="true" appendTo="body" class="w-full" placeholder="Selecciona una fecha" /> @if(intentoExportar && !fechaDesde){
+            <small class="p-error">
+        La fecha es requerida
+      </small> }
+        </div>
+        @if(totalRegistros !== null){
+        <p-message severity="info" [text]="totalRegistros + ' pacientes encontrados'" /> }
+
+    </div>
+
+    <ng-template pTemplate="footer">
+        <button pButton label="Cancelar" class="p-button-text" (click)="cerrar()"></button>
+        <button pButton label="Consultar" severity="info" icon="pi pi-search" [loading]="consultando()" (click)="consultar()"></button>
+        <button pButton label="Exportar CSV" icon="pi pi-download" class="p-button-success" [loading]="exportando()" [disabled]="!pacientes.length" (click)="exportarCSV()"></button>
+    </ng-template>
+
+</p-dialog>

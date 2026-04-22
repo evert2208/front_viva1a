@@ -1,0 +1,54 @@
+<p-dialog [(visible)]="visible" [header]="esEdicion ? 'Editar paciente' : 'Nuevo paciente'" [modal]="true" [style]="{ width: '700px' }" [closable]="true" (onHide)="cerrar()">
+
+    <form [formGroup]="form" style="display: flex; flex-direction: column; gap: 1.2rem; padding-top: 0.5rem;">
+
+        <div class="flex items-center gap-4 mb-4">
+            <label>Tipo de documento</label>
+            <p-select formControlName="documentType" [options]="tiposDocumento" placeholder="Selecciona" class="w-full" />
+
+        </div>
+
+        <div class="flex items-center gap-4 mb-4">
+            <label>Número de documento</label>
+            <input pInputText formControlName="documentNumber" placeholder="Ej: 123456789" class="w-full" />
+
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="p-field">
+                <label>Nombre</label>
+                <input pInputText formControlName="firstName" placeholder="Nombre" class="w-full" />
+
+            </div>
+            <div class="p-field">
+                <label>Apellido</label>
+                <input pInputText formControlName="lastName" placeholder="Apellido" class="w-full" />
+
+            </div>
+        </div>
+
+        <div class="p-field">
+            <label>Fecha de nacimiento</label>
+            <p-datepicker appendTo="body" formControlName="birthDate" dateFormat="yy-mm-dd" [showIcon]="true" class="w-full" />
+
+        </div>
+
+        <div class="p-field">
+            <label>Teléfono</label>
+            <input pInputText formControlName="phoneNumber" placeholder="Ej: 3001234567" class="w-full" />
+
+        </div>
+
+        <div class="p-field">
+            <label>Correo</label>
+            <input pInputText formControlName="email" placeholder="correo@ejemplo.com" class="w-full" />
+        </div>
+    </form>
+
+    <ng-template pTemplate="footer">
+        <button pButton label="Cancelar" class="p-button-text" (click)="cerrar()"></button>
+        <button pButton label="Guardar" [loading]="guardando()" icon="pi pi-check" [disabled]="form.invalid" (click)="guardar()"></button>
+    </ng-template>
+
+</p-dialog>
+<p-toast />

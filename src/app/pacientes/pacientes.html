@@ -1,0 +1,59 @@
+<div class="row">
+    <div class="container">
+        <p-card>
+            @if(cargando){
+            <div style="position: absolute; inset: 0; display: flex;
+              align-items: center; justify-content: center;
+              background: rgba(255,255,255,0.7); z-index: 10;">
+                <p-progressSpinner strokeWidth="4" />
+            </div>
+            } @if(!cargando){
+            <p-table #dt [value]="pacientes" [paginator]="true" [rows]="5" [globalFilterFields]="['firstName','lastName','documentNumber']">
+
+                <ng-template pTemplate="caption">
+                    <input pInputText type="text" placeholder="Buscar..." (keyup)="filtrar($event)" /> &nbsp; &nbsp;
+                    <button pButton label="Nuevo" severity="info" icon="pi pi-plus" (click)="abrirModal()"></button> &nbsp; &nbsp;
+                    <button pButton label="Exportar" severity="success" icon="pi pi-file-excel" (click)="modalExportar = true"></button>
+                </ng-template>
+
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th pSortableColumn="firstName">Nombre
+                            <p-sortIcon field="firstName" />
+                        </th>
+                        <th pSortableColumn="lastName">Apellido
+                            <p-sortIcon field="lastName" />
+                        </th>
+                        <th>Tipo Doc</th>
+                        <th>Fecha Nacimiento</th>
+                        <th>Telefono</th>
+                        <th>Correo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </ng-template>
+
+                <ng-template pTemplate="body" let-pa>
+                    <tr>
+                        <td>{{ pa.firstName }}</td>
+                        <td>{{ pa.lastName }}</td>
+                        <td>{{ pa.documentType }}</td>
+                        <td>{{pa.birthDate}}</td>
+                        <td>{{ pa.phoneNumber }}</td>
+                        <td>{{pa.email}}</td>
+                        <td>
+                            <p-button icon="pi pi-pen-to-square" pTooltip="Editar paciente" severity="secondary" rounded (click)="abrirModal(pa)" />&nbsp;
+                            <p-button icon="pi pi-trash" [outlined]="true" pTooltip="Eliminar paciente" severity="danger" rounded (click)="eliminarPaciente(pa.patientId,$event)" />
+                        </td>
+                    </tr>
+                </ng-template>
+
+            </p-table>
+            }
+
+        </p-card>
+    </div>
+</div>
+<p-confirmdialog />
+<p-toast />
+<app-paciente-modal [(visible)]="modalVisible" [paciente]="pacienteSeleccionado" (onGuardar)="getPacientes()"></app-paciente-modal>
+<app-exp-csv-modal [(visible)]="modalExportar"></app-exp-csv-modal>
